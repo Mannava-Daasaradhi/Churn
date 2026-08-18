@@ -1,0 +1,14 @@
+{
+  "id": "session-1784260733087",
+  "startedAt": "2026-07-17T03:58:53.087Z",
+  "cwd": "C:\\Users\\daasa\\Projects\\Churn_Text_Analytics",
+  "context": {},
+  "metrics": {
+    "edits": 1,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  },
+  "endedAt": "2026-07-17T04:09:09.330Z",
+  "duration": 616244
+}

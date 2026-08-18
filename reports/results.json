@@ -1,0 +1,763 @@
+{
+  "track_a": {
+    "results": {
+      "LogReg + TF-IDF": {
+        "recall": 0.8061002178649237,
+        "precision": 0.6751824817518248,
+        "f1": 0.7348560079443893,
+        "roc_auc": 0.8518388643750264,
+        "pr_auc": 0.7769616142738958,
+        "accuracy": 0.763716814159292,
+        "brier": 0.16241275181537915,
+        "threshold": 0.46463844505819474,
+        "tp": 370,
+        "fp": 178,
+        "fn": 89,
+        "tn": 493,
+        "threshold_for_90_recall": 0.36444714812424556,
+        "precision_at_90_recall": 0.6022727272727273
+      },
+      "LogReg + TF-IDF+Sent+LDA": {
+        "recall": 0.8148148148148148,
+        "precision": 0.6702508960573477,
+        "f1": 0.7354965585054081,
+        "roc_auc": 0.8606248924474575,
+        "pr_auc": 0.8004512865507564,
+        "accuracy": 0.7619469026548673,
+        "brier": 0.15317623879019704,
+        "threshold": 0.4642140040617083,
+        "tp": 374,
+        "fp": 184,
+        "fn": 85,
+        "tn": 487,
+        "threshold_for_90_recall": 0.320436596238256,
+        "precision_at_90_recall": 0.6054519368723099
+      },
+      "XGBoost + TF-IDF+Sent+LDA": {
+        "recall": 0.8496732026143791,
+        "precision": 0.6701030927835051,
+        "f1": 0.7492795389048992,
+        "roc_auc": 0.8658133894392332,
+        "pr_auc": 0.8049686578590306,
+        "accuracy": 0.7690265486725664,
+        "brier": 0.1490654463856476,
+        "threshold": 0.3661154806613922,
+        "tp": 390,
+        "fp": 192,
+        "fn": 69,
+        "tn": 479,
+        "threshold_for_90_recall": 0.22855986654758453,
+        "precision_at_90_recall": 0.6185567010309279
+      },
+      "LogReg + BERT embeddings": {
+        "recall": 0.8605664488017429,
+        "precision": 0.6507413509060955,
+        "f1": 0.7410881801125704,
+        "roc_auc": 0.8666121192639997,
+        "pr_auc": 0.8050705854359171,
+        "accuracy": 0.7557522123893805,
+        "brier": 0.1498919784358633,
+        "threshold": 0.37294119376931195,
+        "tp": 395,
+        "fp": 212,
+        "fn": 64,
+        "tn": 459,
+        "threshold_for_90_recall": 0.32896429322213083,
+        "precision_at_90_recall": 0.643879173290938
+      },
+      "DistilBERT (fine-tuned)": {
+        "recall": 0.8387799564270153,
+        "precision": 0.7236842105263158,
+        "f1": 0.7769929364278506,
+        "roc_auc": 0.8897330748825446,
+        "pr_auc": 0.8471031745323068,
+        "accuracy": 0.804424778761062,
+        "brier": 0.14769952178150256,
+        "threshold": 0.3288687765598297,
+        "tp": 385,
+        "fp": 147,
+        "fn": 74,
+        "tn": 524,
+        "threshold_for_90_recall": 0.10382327437400818,
+        "precision_at_90_recall": 0.6551181102362205
+      }
+    },
+    "label_stats": {
+      "n_customers": 7624,
+      "n_churn_risk": 3064,
+      "churn_rate": 0.4019,
+      "n_messages_total": 14402,
+      "mean_messages_per_customer": 1.889,
+      "pct_multi_message": 0.3863
+    },
+    "n_after_clean": 7529,
+    "churn_rate_after_clean": 0.4064,
+    "splits_sizes": {
+      "train": 5270,
+      "val": 1129,
+      "test": 1130
+    },
+    "cv_metrics": {
+      "recall": 0.7520184544405998,
+      "precision": 0.7117903930131004,
+      "f1": 0.7313516545148626,
+      "roc_auc": 0.8495092623467418,
+      "pr_auc": 0.7647333355778945,
+      "accuracy": 0.7754336615096109,
+      "brier": 0.16424412741735808,
+      "threshold": 0.5,
+      "tp": 1956,
+      "fp": 792,
+      "fn": 645,
+      "tn": 3006
+    },
+    "defection_marker": {
+      "n_customers_with_marker": 15,
+      "pct_of_test": 0.0133,
+      "actual_churn_rate_in_group": 0.6,
+      "model_flag_rate_in_group": 0.7333,
+      "recall_in_group": 1.0
+    },
+    "error_patterns": {
+      "all_test": {
+        "n": 1130,
+        "median_chars": 136.0,
+        "pct_multi_message": 0.3876,
+        "mean_vader_compound": 0.0931
+      },
+      "true_churn": {
+        "n": 459,
+        "median_chars": 140.0,
+        "pct_multi_message": 0.3878,
+        "mean_vader_compound": -0.1554
+      },
+      "missed_churners": {
+        "n": 69,
+        "median_chars": 129.0,
+        "pct_multi_message": 0.2754,
+        "mean_vader_compound": 0.2374
+      },
+      "false_alarms": {
+        "n": 192,
+        "median_chars": 144.0,
+        "pct_multi_message": 0.5156,
+        "mean_vader_compound": -0.1222
+      }
+    },
+    "tfidf_dims": [
+      5270,
+      12163
+    ],
+    "layer2_dims": [
+      5270,
+      12185
+    ],
+    "topics": [
+      [
+        "flight",
+        "thanks",
+        "service",
+        "not",
+        "delayed",
+        "customer",
+        "time",
+        "ever"
+      ],
+      [
+        "dfw",
+        "check",
+        "ewr",
+        "site",
+        "need",
+        "policy",
+        "place",
+        "weather"
+      ],
+      [
+        "not",
+        "flight",
+        "cancelled",
+        "hour",
+        "no",
+        "hold",
+        "ca",
+        "time"
+      ],
+      [
+        "flight",
+        "plane",
+        "get",
+        "no",
+        "waiting",
+        "going",
+        "gate",
+        "help"
+      ],
+      [
+        "like",
+        "airline",
+        "too",
+        "trip",
+        "look",
+        "year",
+        "new",
+        "great"
+      ],
+      [
+        "ticket",
+        "flying",
+        "mile",
+        "class",
+        "rebook",
+        "pay",
+        "card",
+        "credit"
+      ],
+      [
+        "thank",
+        "please",
+        "would",
+        "dm",
+        "thanks",
+        "flight",
+        "one",
+        "follow"
+      ],
+      [
+        "passenger",
+        "know",
+        "left",
+        "without",
+        "let",
+        "good",
+        "th",
+        "neg_wait"
+      ],
+      [
+        "bag",
+        "lost",
+        "luggage",
+        "two",
+        "not",
+        "member",
+        "neg_call",
+        "need"
+      ],
+      [
+        "love",
+        "best",
+        "guy",
+        "amazing",
+        "southwest",
+        "destinationdragons",
+        "see",
+        "hey"
+      ],
+      [
+        "not",
+        "flight",
+        "problem",
+        "seat",
+        "well",
+        "thanks",
+        "would",
+        "much"
+      ],
+      [
+        "customer",
+        "service",
+        "not",
+        "no",
+        "united",
+        "again",
+        "day",
+        "work"
+      ]
+    ],
+    "top_terms_logreg": [
+      {
+        "term": "hour",
+        "weight": 4.218478385489467,
+        "direction": "churn"
+      },
+      {
+        "term": "hold",
+        "weight": 3.745410916843506,
+        "direction": "churn"
+      },
+      {
+        "term": "delayed",
+        "weight": 3.6307382333266203,
+        "direction": "churn"
+      },
+      {
+        "term": "cancelled",
+        "weight": 3.327146017696975,
+        "direction": "churn"
+      },
+      {
+        "term": "not",
+        "weight": 3.1619140297378023,
+        "direction": "churn"
+      },
+      {
+        "term": "delay",
+        "weight": 2.912495913676908,
+        "direction": "churn"
+      },
+      {
+        "term": "hr",
+        "weight": 2.722070603143781,
+        "direction": "churn"
+      },
+      {
+        "term": "bag",
+        "weight": 2.4746002170329056,
+        "direction": "churn"
+      },
+      {
+        "term": "no",
+        "weight": 2.4511167822112094,
+        "direction": "churn"
+      },
+      {
+        "term": "trying",
+        "weight": 2.2141872124753843,
+        "direction": "churn"
+      },
+      {
+        "term": "day",
+        "weight": 2.153857460803322,
+        "direction": "churn"
+      },
+      {
+        "term": "waiting",
+        "weight": 2.14822462757444,
+        "direction": "churn"
+      },
+      {
+        "term": "customer",
+        "weight": 2.0657797355250413,
+        "direction": "churn"
+      },
+      {
+        "term": "min",
+        "weight": 2.0553875352589586,
+        "direction": "churn"
+      },
+      {
+        "term": "lost",
+        "weight": 1.9322858944521653,
+        "direction": "churn"
+      },
+      {
+        "term": "luggage",
+        "weight": 1.8903269855319786,
+        "direction": "churn"
+      },
+      {
+        "term": "late",
+        "weight": 1.8322785104743355,
+        "direction": "churn"
+      },
+      {
+        "term": "phone",
+        "weight": 1.782186677663728,
+        "direction": "churn"
+      },
+      {
+        "term": "sitting",
+        "weight": 1.6860542836575247,
+        "direction": "churn"
+      },
+      {
+        "term": "website",
+        "weight": 1.6460368334668491,
+        "direction": "churn"
+      },
+      {
+        "term": "thank",
+        "weight": -5.316049112538797,
+        "direction": "retain"
+      },
+      {
+        "term": "thanks",
+        "weight": -5.194258864735557,
+        "direction": "retain"
+      },
+      {
+        "term": "great",
+        "weight": -2.8587611130434887,
+        "direction": "retain"
+      },
+      {
+        "term": "awesome",
+        "weight": -2.240531380057735,
+        "direction": "retain"
+      },
+      {
+        "term": "good",
+        "weight": -1.9175792410638384,
+        "direction": "retain"
+      },
+      {
+        "term": "amazing",
+        "weight": -1.9158570403068809,
+        "direction": "retain"
+      },
+      {
+        "term": "love",
+        "weight": -1.8723862421991377,
+        "direction": "retain"
+      },
+      {
+        "term": "dm",
+        "weight": -1.5842949885023336,
+        "direction": "retain"
+      },
+      {
+        "term": "best",
+        "weight": -1.5546709551882194,
+        "direction": "retain"
+      },
+      {
+        "term": "follow",
+        "weight": -1.5525897276081952,
+        "direction": "retain"
+      },
+      {
+        "term": "attendant",
+        "weight": -1.543052897335766,
+        "direction": "retain"
+      },
+      {
+        "term": "fleek",
+        "weight": -1.5400241914142387,
+        "direction": "retain"
+      },
+      {
+        "term": "made",
+        "weight": -1.4813446539138817,
+        "direction": "retain"
+      },
+      {
+        "term": "flying",
+        "weight": -1.4707546836082381,
+        "direction": "retain"
+      },
+      {
+        "term": "southwest",
+        "weight": -1.418824098070849,
+        "direction": "retain"
+      },
+      {
+        "term": "flight attendant",
+        "weight": -1.3944755998427474,
+        "direction": "retain"
+      },
+      {
+        "term": "see",
+        "weight": -1.3450321769343847,
+        "direction": "retain"
+      },
+      {
+        "term": "lax",
+        "weight": -1.3291380506564276,
+        "direction": "retain"
+      },
+      {
+        "term": "fleet",
+        "weight": -1.3039309759045576,
+        "direction": "retain"
+      },
+      {
+        "term": "wifi",
+        "weight": -1.2972365570325002,
+        "direction": "retain"
+      }
+    ],
+    "top_terms_shap": [
+      {
+        "term": "sent__vader_neg",
+        "mean_abs_shap": 0.4827423095703125,
+        "value_shap_corr": 0.838975609774746,
+        "direction": "churn"
+      },
+      {
+        "term": "sent__vader_compound",
+        "mean_abs_shap": 0.3646143078804016,
+        "value_shap_corr": -0.8711955689936453,
+        "direction": "retain"
+      },
+      {
+        "term": "sent__upper_ratio",
+        "mean_abs_shap": 0.31574851274490356,
+        "value_shap_corr": -0.8227857417181349,
+        "direction": "retain"
+      },
+      {
+        "term": "topic__2",
+        "mean_abs_shap": 0.3124827742576599,
+        "value_shap_corr": 0.9101075943812755,
+        "direction": "churn"
+      },
+      {
+        "term": "topic__9",
+        "mean_abs_shap": 0.18281680345535278,
+        "value_shap_corr": -0.8992829642594854,
+        "direction": "retain"
+      },
+      {
+        "term": "thanks",
+        "mean_abs_shap": 0.16851171851158142,
+        "value_shap_corr": -0.7282605724948921,
+        "direction": "retain"
+      },
+      {
+        "term": "hour",
+        "mean_abs_shap": 0.14385570585727692,
+        "value_shap_corr": 0.9240386980650268,
+        "direction": "churn"
+      },
+      {
+        "term": "sent__vader_pos",
+        "mean_abs_shap": 0.14258581399917603,
+        "value_shap_corr": -0.9318450215236628,
+        "direction": "retain"
+      },
+      {
+        "term": "thank",
+        "mean_abs_shap": 0.1357627809047699,
+        "value_shap_corr": -0.6243629220162282,
+        "direction": "retain"
+      },
+      {
+        "term": "not",
+        "mean_abs_shap": 0.13419605791568756,
+        "value_shap_corr": 0.9130695790738822,
+        "direction": "churn"
+      },
+      {
+        "term": "sent__char_len",
+        "mean_abs_shap": 0.13392691314220428,
+        "value_shap_corr": -0.4771796109110416,
+        "direction": "retain"
+      },
+      {
+        "term": "topic__7",
+        "mean_abs_shap": 0.11559729278087616,
+        "value_shap_corr": -0.5912883078975959,
+        "direction": "retain"
+      },
+      {
+        "term": "topic__4",
+        "mean_abs_shap": 0.11016899347305298,
+        "value_shap_corr": -0.6267184433249569,
+        "direction": "retain"
+      },
+      {
+        "term": "topic__6",
+        "mean_abs_shap": 0.10858715325593948,
+        "value_shap_corr": -0.7927518939095947,
+        "direction": "retain"
+      },
+      {
+        "term": "cancelled",
+        "mean_abs_shap": 0.10307341814041138,
+        "value_shap_corr": 0.9262425130145207,
+        "direction": "churn"
+      },
+      {
+        "term": "flight",
+        "mean_abs_shap": 0.09117508679628372,
+        "value_shap_corr": -0.6450694949650848,
+        "direction": "retain"
+      },
+      {
+        "term": "hold",
+        "mean_abs_shap": 0.08543816208839417,
+        "value_shap_corr": 0.8759981229986045,
+        "direction": "churn"
+      },
+      {
+        "term": "topic__3",
+        "mean_abs_shap": 0.0755426213145256,
+        "value_shap_corr": 0.8026543748667367,
+        "direction": "churn"
+      },
+      {
+        "term": "delayed",
+        "mean_abs_shap": 0.07420051842927933,
+        "value_shap_corr": 0.9486402999003908,
+        "direction": "churn"
+      },
+      {
+        "term": "topic__1",
+        "mean_abs_shap": 0.07358146458864212,
+        "value_shap_corr": -0.04939837237090922,
+        "direction": "retain"
+      }
+    ],
+    "errors": {
+      "missed_churners": [
+        {
+          "text": "@AmericanAir When I left Orlando, I was 2nd in line for standby. I land and I'm 4th. 'Priority members get first available seats'. Awesome.",
+          "actual": 1,
+          "prob": 0.007458097767084837,
+          "pred": 0
+        },
+        {
+          "text": "@USAirways yes, thanks but took forever",
+          "actual": 1,
+          "prob": 0.011029698885977268,
+          "pred": 0
+        },
+        {
+          "text": "@united @gg8929 Unbelievable hypocrisy!!",
+          "actual": 1,
+          "prob": 0.02690618485212326,
+          "pred": 0
+        },
+        {
+          "text": "@USAirways where are my bags?",
+          "actual": 1,
+          "prob": 0.03867513686418533,
+          "pred": 0
+        },
+        {
+          "text": "@united gates were DEFINITELY NOT FULL. We were parked and wheels were chocked. Customer service called it an \"UNMET ARRIVAL\"!! \n @united Flt 359 lax to EWR. Your pilot bragged about getting to EWR early only to wait 20 min for a jetway driver. Thanks United!",
+          "actual": 1,
+          "prob": 0.04079393297433853,
+          "pred": 0
+        },
+        {
+          "text": "@AmericanAir @andyellwood @delk lol. I was sure I'd wake up to more of a response than this half-thought auto tweet. hope you made it out.",
+          "actual": 1,
+          "prob": 0.04690695181488991,
+          "pred": 0
+        },
+        {
+          "text": "@united @staralliance how can I book reward travel in August?? Everything is blacked out.",
+          "actual": 1,
+          "prob": 0.049383897334337234,
+          "pred": 0
+        },
+        {
+          "text": "@united I'm rebooked now, but the line was 300 people deep. \n @united, this is the line in Denver to rebook due to weather issues. DO BETTER. http://t.co/tmccExYaaQ",
+          "actual": 1,
+          "prob": 0.052696164697408676,
+          "pred": 0
+        },
+        {
+          "text": "@USAirways How about moving my seats to where I bought them 4 months ago? This happens far too often...",
+          "actual": 1,
+          "prob": 0.053559478372335434,
+          "pred": 0
+        },
+        {
+          "text": "@VirginAmerica spending my birthday night with you, DAL-DCA. Get me home!",
+          "actual": 1,
+          "prob": 0.05527746304869652,
+          "pred": 0
+        }
+      ],
+      "false_alarms": [
+        {
+          "text": "@united lost bag on next flight. Didn't have time to load during the 5 hour delay?Consequence from platinum to gold \n @united Conference begins in 3 hours. Up all night due to delays and still waiting to talk to someone about lost luggage. \n @united is 4:30am and I am in the customer service line trying not to scream. #epicfailunited \n @united one lady helping the 12 of us with luggage \n @united flighted delayed for hours. 10pm arrival to Vegas is now 4am. Did you seriously lose my luggage???",
+          "actual": 0,
+          "prob": 0.9842743277549744,
+          "pred": 1
+        },
+        {
+          "text": "@USAirways it was customer service like I have never seen before!  Kudos to your organization. \n @USAirways couldn't be more thankful to your #orf and #dca crews on the ground and in the air today for help with a sick kid and a lost bag!",
+          "actual": 0,
+          "prob": 0.9708487391471863,
+          "pred": 1
+        },
+        {
+          "text": "@united this is why I fly @SouthwestAir ... Never have any issues \n @united has terrible customer service &amp; doesn't feel the need to notify its customers when their flights are delayed",
+          "actual": 0,
+          "prob": 0.9686967730522156,
+          "pred": 1
+        },
+        {
+          "text": "@USAirways what is the damn delay???? \n @USAirways it would be nice to just pull up to the gate. Still sitting here \n @USAirways 1826 trying to make a connection to Punta Cana leave PHL at 9:50 \n @USAirways is the worst!! Still haven't left.. Everyone missing connections. \n @USAirways can you help me reroute my trip? \n @USAirways gonna miss connecting flight.. Delayed flying out of Boston",
+          "actual": 0,
+          "prob": 0.9608832597732544,
+          "pred": 1
+        },
+        {
+          "text": "@united MIA-EWR #384 \ud83d\ude04\ud83d\ude04\ud83d\ude04 excellent crew. EWR-IAD #3589 \ud83d\ude21\ud83d\ude21\ud83d\ude21 No crew to load bags - waiting w/ door open freezing. 20 mins past departure.",
+          "actual": 0,
+          "prob": 0.9605450630187988,
+          "pred": 1
+        },
+        {
+          "text": "@AmericanAir #epicfail on connections in #Chicago today, extremely disappointed w/ unaccommodating customer service, rethinking loyalty \ud83d\ude10",
+          "actual": 0,
+          "prob": 0.9585128426551819,
+          "pred": 1
+        },
+        {
+          "text": "@united worked out after all. Thanks for your immediate reply!! \n @united I have been given a connection with 2 overnight layovers. No vouchers. Last connection not even confirmed. \n @united : flight delayed by 24 hours, lost my wallet, have no money to eat or sleep yet your representatives will not help.#unitedsucks",
+          "actual": 0,
+          "prob": 0.9581680297851562,
+          "pred": 1
+        },
+        {
+          "text": "@AmericanAir 48 hours and still no bag. Could have flown to Costa Rica and back by now. I had gifts for my family in my bags.",
+          "actual": 0,
+          "prob": 0.9567803144454956,
+          "pred": 1
+        },
+        {
+          "text": "@united 6377 and now they sent our green tagged bags to the luggage carousel. It's been one mess up after another. Bad day @united \n @united congratulations united. Fail again. Sky at a gate with a plane full of people waiting on 2. Weather gets worse now we can't leave.",
+          "actual": 0,
+          "prob": 0.9557182788848877,
+          "pred": 1
+        },
+        {
+          "text": "@AmericanAir @dfwairport got rebooked through the AA online app. \n @AmericanAir @dfwairport  Have been trying to get canx flight resched since noon.  got 2 call backs but call disconnects as soon as I answer",
+          "actual": 0,
+          "prob": 0.9527056813240051,
+          "pred": 1
+        }
+      ]
+    }
+  },
+  "track_b": {
+    "results": {
+      "Telco LogReg (structured)": {
+        "recall": 0.7437722419928826,
+        "precision": 0.5400516795865633,
+        "f1": 0.625748502994012,
+        "roc_auc": 0.8447967494588546,
+        "pr_auc": 0.6589900334992209,
+        "accuracy": 0.7634815515610217,
+        "brier": 0.16288618693710616,
+        "threshold": 0.5419877000791397,
+        "tp": 209,
+        "fp": 178,
+        "fn": 72,
+        "tn": 598
+      },
+      "Telco XGBoost (structured)": {
+        "recall": 0.7686832740213523,
+        "precision": 0.4976958525345622,
+        "f1": 0.6041958041958042,
+        "roc_auc": 0.8174092893568625,
+        "pr_auc": 0.6135317304688485,
+        "accuracy": 0.7322611163670766,
+        "brier": 0.16117211652205213,
+        "threshold": 0.2512856721878052,
+        "tp": 216,
+        "fp": 218,
+        "fn": 65,
+        "tn": 558
+      }
+    },
+    "n_customers": 7043,
+    "churn_rate": 0.2654,
+    "n_test": 1057
+  }
+}

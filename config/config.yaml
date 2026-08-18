@@ -1,0 +1,93 @@
+# Churn Prediction from Customer Text — pipeline configuration
+project:
+  name: churn-text-analytics
+  random_seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+  reports_dir: reports
+  figures_dir: reports/figures
+
+data:
+  tweets_csv: data/raw/Tweets.csv
+  telco_csv: data/raw/Telco-Customer-Churn.csv
+  tweets_url: https://huggingface.co/datasets/osanseviero/twitter-airline-sentiment/resolve/main/Tweets.csv
+  telco_url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+
+# --- Track A: churn-risk proxy label definition (see docs/LABEL_DEFINITION.md) ---
+label:
+  # Sentiment annotations below this confidence are treated as unreliable and the
+  # customer is dropped rather than silently mislabelled.
+  min_sentiment_confidence: 0.60
+  # Failure modes that break the core service promise or the recovery of it.
+  # These are the reasons the retention literature links to actual defection.
+  retention_critical_reasons:
+    - Customer Service Issue
+    - Cancelled Flight
+    - Late Flight
+    - Lost Luggage
+    - Damaged Luggage
+    - Flight Booking Problems
+  # Reasons treated as irritants, NOT defection drivers.
+  irritant_reasons:
+    - Bad Flight
+    - Flight Attendant Complaints
+    - longlines
+    - Can't Tell
+
+split:
+  test_size: 0.15
+  val_size: 0.15
+  stratify: true
+
+preprocess:
+  lowercase: true
+  strip_urls: true
+  strip_handles: true
+  strip_html: true
+  lemmatize: true
+  keep_negations: true
+  min_chars: 3
+  dedupe_near_identical: true
+
+features:
+  tfidf:
+    ngram_range: [1, 2]
+    min_df: 2
+    max_df: 0.9
+    max_features: 30000
+    sublinear_tf: true
+  lda:
+    n_topics: 12
+    max_iter: 15
+  embeddings:
+    model_name: distilbert-base-uncased
+    max_length: 96
+    batch_size: 128
+
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 2000
+    class_weight: balanced
+  xgboost:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.08
+    subsample: 0.9
+    colsample_bytree: 0.8
+  distilbert:
+    model_name: distilbert-base-uncased
+    epochs: 3
+    lr: 3.0e-5
+    batch_size: 32
+    max_length: 96
+    warmup_ratio: 0.1
+    weight_decay: 0.01
+
+evaluate:
+  cv_folds: 5
+  primary_metric: recall
+  decision_threshold: 0.5
